@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+ <meta charset="UTF-8" />
+
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+ <title>Ricardo Palma Contigo - Solución UX/UI</title>
+
+ <style>
+
+  /* ==========================================================================
+
+    PALETA DE COLORES (REGLA 60-30-10)
+
+    - 60% Dominante: Blanco puro / Gris muy claro (#FFFFFF / #F4F7FA)
+
+    - 30% Secundario: Azul médico profundo (#0B3B66 / #165188)
+
+    - 10% Acento: Verde esmeralda (#0D9468) y Ámbar (#D97706)
+
+    ========================================================================== */
+
+  :root {
+
+   --color-60-bg: #F4F7FA;
+
+   --color-60-surface: #FFFFFF;
+
+   --color-30-primary: #0B3B66;
+
+   --color-30-secondary: #165188;
+
+   --color-30-light: #E6EFF8;
+
+   --color-10-green: #0D9468;
+
+   --color-10-green-hover: #0A7753;
+
+   --color-10-amber: #D97706;
+
+   --color-10-amber-bg: #FEF3C7;
+
+   --text-main: #1E293B;
+
+   --text-muted: #475569;
+
+   --border-color: #CBD5E1;
+
+   --base-font-size: 16px;
+
+  }
+
+
+
+  * {
+
+   box-sizing: border-box;
+
+   margin: 0;
+
+   padding: 0;
+
+   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  }
+
+
+
+  html {
+
+   font-size: var(--base-font-size);
+
+  }
+
+
+
+  /* Clase de accesibilidad activable en Segmento 3 (Diseño Inclusivo) */
+
+  html.large-text {
+
+   font-size: 19px;
+
+  }
+
+
+
+  body {
+
+   background-color: #E2E8F0;
+
+   color: var(--text-main);
+
+   display: flex;
+
+   flex-direction: column;
+
+   align-items: center;
+
+   min-height: 100vh;
+
+   padding: 16px;
+
+  }
+
+
+
+  /* ==========================================================================
+
+    BARRA SUPERIOR DE NAVEGACIÓN ENTRE LOS 3 SEGMENTOS (REQUISITO EXAMEN)
+
+    ========================================================================== */
+
+  .segment-switcher {
+
+   width: 100%;
+
+   max-width: 480px;
+
+   background-color: var(--color-30-primary);
+
+   color: #FFFFFF;
+
+   padding: 12px;
+
+   border-radius: 14px 14px 0 0;
+
+   display: flex;
+
+   flex-direction: column;
+
+   gap: 8px;
+
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  }
+
+
+
+  .segment-switcher-title {
+
+   font-size: 0.78rem;
+
+   text-transform: uppercase;
+
+   letter-spacing: 0.5px;
+
+   opacity: 0.9;
+
+   text-align: center;
+
+  }
+
+
+
+  .segment-tabs {
+
+   display: grid;
+
+   grid-template-columns: repeat(3, 1fr);
+
+   gap: 6px;
+
+  }
+
+
+
+  .seg-tab-btn {
+
+   background: rgba(255, 255, 255, 0.15);
+
+   border: 1px solid rgba(255, 255, 255, 0.3);
+
+   color: #FFFFFF;
+
+   padding: 8px 6px;
+
+   border-radius: 8px;
+
+   font-size: 0.8rem;
+
+   font-weight: 600;
+
+   cursor: pointer;
+
+   transition: all 0.2s;
+
+   text-align: center;
+
+  }
+
+
+
+  .seg-tab-btn.active {
+
+   background: #FFFFFF;
+
+   color: var(--color-30-primary);
+
+   border-color: #FFFFFF;
+
+  }
+
+
+
+  /* ==========================================================================
+
+    CONTENEDOR PRINCIPAL DE LA APP MÓVIL (60% FONDO DOMINANTE)
+
+    ========================================================================== */
+
+  .app-shell {
+
+   width: 100%;
+
+   max-width: 480px;
+
+   background-color: var(--color-60-bg);
+
+   border: 1px solid var(--border-color);
+
+   border-top: none;
+
+   border-radius: 0 0 18px 18px;
+
+   overflow: hidden;
+
+   display: flex;
+
+   flex-direction: column;
+
+   min-height: 740px;
+
+   box-shadow: 0 10px 25px rgba(11, 59, 102, 0.15);
+
+   position: relative;
+
+  }
+
+
+
+  /* Encabezado interno de la clínica (30% Azul Secundario) */
+
+  .app-header {
+
+   background-color: var(--color-30-secondary);
+
+   color: #FFFFFF;
+
+   padding: 14px 16px;
+
+   display: flex;
+
+   justify-content: space-between;
+
+   align-items: center;
+
+  }
+
+
+
+  .app-header h1 {
+
+   font-size: 1.05rem;
+
+   font-weight: 700;
+
+   display: flex;
+
+   align-items: center;
+
+   gap: 8px;
+
+  }
+
+
+
+  .badge-header {
+
+   background: rgba(255, 255, 255, 0.2);
+
+   padding: 4px 10px;
+
+   border-radius: 20px;
+
+   font-size: 0.78rem;
+
+   font-weight: 600;
+
+   border: 1px solid rgba(255, 255, 255, 0.4);
+
+   color: #FFFFFF;
+
+   cursor: pointer;
+
+  }
+
+
+
+  /* Vistas de cada segmento */
+
+  .screen-view {
+
+   display: none;
+
+   padding: 16px;
+
+   flex: 1;
+
+   flex-direction: column;
+
+   gap: 14px;
+
+  }
+
+
+
+  .screen-view.active {
+
+   display: flex;
+
+  }
+
+
+
+  /* Etiqueta de evidencia de principios IHC */
+
+  .ihc-tag {
+
+   background-color: var(--color-30-light);
+
+   color: var(--color-30-primary);
+
+   font-size: 0.75rem;
+
+   padding: 6px 10px;
+
+   border-radius: 6px;
+
+   border-left: 4px solid var(--color-30-primary);
+
+   font-weight: 600;
+
+  }
+
+
+
+  .section-title {
+
+   font-size: 0.95rem;
+
+   font-weight: 700;
+
+   color: var(--color-30-primary);
+
+   margin-bottom: 4px;
+
+  }
+
+
+
+  /* Tarjetas blancas (60% Dominante) */
+
+  .card {
+
+   background-color: var(--color-60-surface);
+
+   border: 1px solid var(--border-color);
+
+   border-radius: 12px;
+
+   padding: 14px;
+
+   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  }
+
+
+
+  /* ==========================================================================
+
+    ESTILOS PANTALLA 1: PACIENTE TRABAJADOR (RAPIDEZ, COSTO Y TIEMPO)
+
+    ========================================================================== */
+
+  .filters-grid {
+
+   display: grid;
+
+   grid-template-columns: 1fr 1fr;
+
+   gap: 8px;
+
+  }
+
+
+
+  .filter-box {
+
+   display: flex;
+
+   flex-direction: column;
+
+   gap: 4px;
+
+  }
+
+
+
+  .filter-box.full {
+
+   grid-column: span 2;
+
+  }
+
+
+
+  .filter-box label {
+
+   font-size: 0.75rem;
+
+   font-weight: 700;
+
+   color: var(--text-muted);
+
+  }
+
+
+
+  .filter-box select {
+
+   padding: 8px;
+
+   border-radius: 8px;
+
+   border: 1px solid var(--border-color);
+
+   background: #FFFFFF;
+
+   font-size: 0.85rem;
+
+   color: var(--text-main);
+
+  }
+
+
+
+  /* Módulo de IA Simulada */
+
+  .ai-box {
+
+   background: linear-gradient(135deg, #E6EFF8 0%, #F0FDF4 100%);
+
+   border: 1.5px solid var(--color-30-secondary);
+
+   border-radius: 12px;
+
+   padding: 12px;
+
+  }
+
+
+
+  .ai-badge {
+
+   display: inline-block;
+
+   background-color: var(--color-30-primary);
+
+   color: #FFFFFF;
+
+   font-size: 0.7rem;
+
+   font-weight: 700;
+
+   padding: 3px 8px;
+
+   border-radius: 12px;
+
+   margin-bottom: 6px;
+
+  }
+
+
+
+  .doctor-card {
+
+   display: flex;
+
+   flex-direction: column;
+
+   gap: 8px;
+
+  }
+
+
+
+  .doctor-header {
+
+   display: flex;
+
+   justify-content: space-between;
+
+   align-items: flex-start;
+
+  }
+
+
+
+  .doctor-name {
+
+   font-weight: 700;
+
+   font-size: 1rem;
+
+   color: var(--color-30-primary);
+
+  }
+
+
+
+  .doctor-spec {
+
+   font-size: 0.82rem;
+
+   color: var(--text-muted);
+
+  }
+
+
+
+  .cost-pill {
+
+   background: #ECFDF5;
+
+   color: var(--color-10-green);
+
+   border: 1px solid #A7F3D0;
+
+   padding: 4px 8px;
+
+   border-radius: 8px;
+
+   font-weight: 700;
+
+   font-size: 0.82rem;
+
+  }
+
+
+
+  .doctor-meta {
+
+   display: flex;
+
+   gap: 12px;
+
+   font-size: 0.82rem;
+
+   color: var(--text-main);
+
+   background: var(--color-60-bg);
+
+   padding: 6px 10px;
+
+   border-radius: 6px;
+
+  }
+
+
+
+  /* Botones de acción principal (10% Acento Verde) */
+
+  .btn-primary-green {
+
+   background-color: var(--color-10-green);
+
+   color: #FFFFFF;
+
+   border: none;
+
+   padding: 10px 14px;
+
+   border-radius: 8px;
+
+   font-weight: 700;
+
+   font-size: 0.9rem;
+
+   cursor: pointer;
+
+   width: 100%;
+
+   transition: background 0.2s;
+
+  }
+
+
+
+  .btn-primary-green:hover {
+
+   background-color: var(--color-10-green-hover);
+
+  }
+
+
+
+  .btn-primary-green:disabled {
+
+   background-color: #64748B;
+
+   cursor: not-allowed;
+
+  }
+
+
+
+  /* ==========================================================================
+
+    ESTILOS PANTALLA 2: CUIDADORES FAMILIARES (MULTIPERFIL Y CHECKLIST)
+
+    ========================================================================== */
+
+  .family-tabs {
+
+   display: flex;
+
+   gap: 8px;
+
+  }
+
+
+
+  .fam-pill {
+
+   flex: 1;
+
+   padding: 9px 8px;
+
+   border-radius: 20px;
+
+   border: 1.5px solid var(--color-30-secondary);
+
+   background: #FFFFFF;
+
+   color: var(--color-30-primary);
+
+   font-weight: 700;
+
+   font-size: 0.82rem;
+
+   cursor: pointer;
+
+   text-align: center;
+
+  }
+
+
+
+  .fam-pill.active {
+
+   background: var(--color-30-primary);
+
+   color: #FFFFFF;
+
+  }
+
+
+
+  /* Alerta Ámbar (10% Acento para prevención de errores) */
+
+  .alert-amber {
+
+   background-color: var(--color-10-amber-bg);
+
+   border: 1.5px solid var(--color-10-amber);
+
+   border-radius: 10px;
+
+   padding: 12px;
+
+  }
+
+
+
+  .alert-amber-title {
+
+   color: #92400E;
+
+   font-weight: 700;
+
+   font-size: 0.85rem;
+
+   margin-bottom: 8px;
+
+   display: flex;
+
+   align-items: center;
+
+   gap: 6px;
+
+  }
+
+
+
+  .checklist-item {
+
+   display: flex;
+
+   align-items: center;
+
+   gap: 8px;
+
+   font-size: 0.85rem;
+
+   margin-bottom: 6px;
+
+   cursor: pointer;
+
+  }
+
+
+
+  .checklist-item input {
+
+   width: 18px;
+
+   height: 18px;
+
+   accent-color: var(--color-10-green);
+
+  }
+
+
+
+  .btn-secondary-blue {
+
+   background-color: var(--color-30-secondary);
+
+   color: #FFFFFF;
+
+   border: none;
+
+   padding: 10px 14px;
+
+   border-radius: 8px;
+
+   font-weight: 700;
+
+   font-size: 0.88rem;
+
+   cursor: pointer;
+
+   width: 100%;
+
+  }
+
+
+
+  /* ==========================================================================
+
+    ESTILOS PANTALLA 3: ADULTO MAYOR / BAJA EXP. DIGITAL (INCLUSIVO)
+
+    ========================================================================== */
+
+  .symptom-btn {
+
+   display: flex;
+
+   align-items: center;
+
+   gap: 12px;
+
+   width: 100%;
+
+   min-height: 56px; /* Touch target >= 48px */
+
+   padding: 12px 14px;
+
+   background: #FFFFFF;
+
+   border: 2px solid var(--color-30-secondary);
+
+   border-radius: 12px;
+
+   font-size: 1rem;
+
+   font-weight: 700;
+
+   color: var(--color-30-primary);
+
+   cursor: pointer;
+
+   text-align: left;
+
+   margin-bottom: 8px;
+
+   transition: all 0.15s;
+
+  }
+
+
+
+  .symptom-btn:hover, .symptom-btn.selected {
+
+   background: var(--color-30-light);
+
+   border-color: var(--color-10-green);
+
+  }
+
+
+
+  .symptom-icon {
+
+   font-size: 1.5rem;
+
+  }
+
+
+
+  .btn-human-help {
+
+   background-color: var(--color-10-amber);
+
+   color: #FFFFFF;
+
+   border: none;
+
+   min-height: 54px;
+
+   padding: 12px;
+
+   border-radius: 12px;
+
+   font-size: 0.95rem;
+
+   font-weight: 800;
+
+   cursor: pointer;
+
+   width: 100%;
+
+   display: flex;
+
+   align-items: center;
+
+   justify-content: center;
+
+   gap: 8px;
+
+  }
+
+
+
+  /* ==========================================================================
+
+    BARRA INFERIOR Y VENTANA EMERGENTE (MODAL SIMULADO)
+
+    ========================================================================== */
+
+  .bottom-nav {
+
+   background: #FFFFFF;
+
+   border-top: 1px solid var(--border-color);
+
+   display: grid;
+
+   grid-template-columns: repeat(3, 1fr);
+
+   padding: 10px 0;
+
+   text-align: center;
+
+   font-size: 0.8rem;
+
+   font-weight: 700;
+
+   color: var(--color-30-primary);
+
+  }
+
+
+
+  .modal-overlay {
+
+   display: none;
+
+   position: absolute;
+
+   inset: 0;
+
+   background: rgba(15, 23, 42, 0.65);
+
+   align-items: center;
+
+   justify-content: center;
+
+   padding: 16px;
+
+   z-index: 50;
+
+  }
+
+
+
+  .modal-overlay.open {
+
+   display: flex;
+
+  }
+
+
+
+  .modal-card {
+
+   background: #FFFFFF;
+
+   border-radius: 14px;
+
+   padding: 18px;
+
+   width: 100%;
+
+   max-width: 400px;
+
+   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+
+   display: flex;
+
+   flex-direction: column;
+
+   gap: 12px;
+
+  }
+
+
+
+  .modal-tag {
+
+   background: var(--color-10-amber-bg);
+
+   color: #92400E;
+
+   font-size: 0.72rem;
+
+   font-weight: 800;
+
+   padding: 4px 8px;
+
+   border-radius: 6px;
+
+   align-self: flex-start;
+
+  }
+
+ </style>
+
+</head>
+
+<body>
+
+
+
+ <!-- NAVEGADOR SUPERIOR PARA CAMBIAR ENTRE LAS 3 PANTALLAS DISEÑADAS -->
+
+ <nav class="segment-switcher" aria-label="Selector de segmentos del caso">
+
+  <div class="segment-switcher-title">Navegación de Prototipo — Paleta 60% Blanco / 30% Azul / 10% Acento</div>
+
+  <div class="segment-tabs">
+
+   <button class="seg-tab-btn active" onclick="switchScreen('seg1', this)">1. Trabajador</button>
+
+   <button class="seg-tab-btn" onclick="switchScreen('seg2', this)">2. Cuidador</button>
+
+   <button class="seg-tab-btn" onclick="switchScreen('seg3', this)">3. Adulto Mayor</button>
+
+  </div>
+
+ </nav>
+
+
+
+ <main class="app-shell">
+
+
+
+  <!-- ========================================================================
+
+     PANTALLA 1: SEGMENTO 1 - PACIENTE TRABAJADOR CON POCO TIEMPO
+
+     ======================================================================== -->
+
+  <section id="seg1" class="screen-view active">
+
+   <header class="app-header">
+
+    <h1> Ricardo Palma Contigo</h1>
+
+    <span class="badge-header">Seg. 1: Rápido</span>
+
+   </header>
+
+
+
+   <div class="ihc-tag">
+
+    IHC: Jerarquía visual (costo/tiempo) • Divulgación progresiva • Control del usuario
+
+   </div>
+
+
+
+   <div class="card">
+
+    <div class="section-title">Filtros de disponibilidad y cobertura</div>
+
+    <div class="filters-grid">
+
+     <div class="filter-box">
+
+      <label for="f-horario">Horario laboral</label>
+
+      <select id="f-horario" onchange="filterDoctors()">
+
+       <option value="tarde">Hoy 6:00 pm - 9:00 pm</option>
+
+       <option value="manana">Mañana 7:00 am - 9:00 am</option>
+
+      </select>
+
+     </div>
+
+     <div class="filter-box">
+
+      <label for="f-seguro">Seguro / Cobertura</label>
+
+      <select id="f-seguro" onchange="filterDoctors()">
+
+       <option value="pacifico">Pacífico EPS (80%)</option>
+
+       <option value="rimac">Rímac Salud (90%)</option>
+
+      </select>
+
+     </div>
+
+     <div class="filter-box full">
+
+      <label for="f-sede">Sede y tiempo de desplazamiento (GPS)</label>
+
+      <select id="f-sede" onchange="filterDoctors()">
+
+       <option value="sanisidro">Sede San Isidro (A 15 min de tu ubicación)</option>
+
+       <option value="virtual">Teleconsulta Virtual (0 min de traslado)</option>
+
+      </select>
+
+     </div>
+
+    </div>
+
+   </div>
+
+
+
+   <!-- SIMULACIÓN DE IA: RECOMENDACIÓN INTELIGENTE -->
+
+   <div class="ai-box">
+
+    <span class="ai-badge"> SIMULACIÓN IA: Recomendación Inteligente</span>
+
+    <p id="ai-seg1-text" style="font-size: 0.84rem; line-height: 1.4;">
+
+     <strong>Sugerencia óptima:</strong> Según tu salida laboral a las 18:00 y tu seguro Pacífico, el turno de las <strong>18:30 en San Isidro</strong> evita tráfico pico y tiene copago reducido.
+
+    </p>
+
+   </div>
+
+
+
+   <!-- RESULTADOS COMPARATIVOS -->
+
+   <div class="card doctor-card">
+
+    <div class="doctor-header">
+
+     <div>
+
+      <div class="doctor-name">Dr. Carlos Mendoza</div>
+
+      <div class="doctor-spec">Medicina Interna • Sede San Isidro</div>
+
+     </div>
+
+     <span class="cost-pill" id="doc1-cost">Copago: S/ 35</span>
+
+    </div>
+
+    <div class="doctor-meta">
+
+     <span id="doc1-time"> Hoy, 18:30</span>
+
+     <span id="doc1-dist"> 15 min traslado</span>
+
+    </div>
+
+    <button class="btn-primary-green" id="btn-book-1" onclick="confirmBooking(this, 'Dr. Carlos Mendoza - 18:30')">
+
+     Reservar en 1 clic
+
+    </button>
+
+   </div>
+
+
+
+   <div class="card doctor-card">
+
+    <div class="doctor-header">
+
+     <div>
+
+      <div class="doctor-name">Dra. Sofía Rivas</div>
+
+      <div class="doctor-spec">Medicina General • Teleconsulta</div>
+
+     </div>
+
+     <span class="cost-pill" id="doc2-cost">Copago: S/ 20</span>
+
+    </div>
+
+    <div class="doctor-meta">
+
+     <span id="doc2-time"> Hoy, 19:15</span>
+
+     <span> Desde casa (0 min)</span>
+
+    </div>
+
+    <button class="btn-primary-green" id="btn-book-2" onclick="confirmBooking(this, 'Dra. Sofía Rivas - 19:15')">
+
+     Reservar en 1 clic
+
+    </button>
+
+   </div>
+
+  </section>
+
+
+
+  <!-- ========================================================================
+
+     PANTALLA 2: SEGMENTO 2 - MADRES, PADRES Y CUIDADORES FAMILIARES
+
+     ======================================================================== -->
+
+  <section id="seg2" class="screen-view">
+
+   <header class="app-header">
+
+    <h1> Gestión Familiar</h1>
+
+    <button class="badge-header" onclick="openPrivacyModal()"> Privacidad</button>
+
+   </header>
+
+
+
+   <div class="ihc-tag">
+
+    IHC: Organización por perfiles • Prevención de errores (Checklist) • Visibilidad de estado
+
+   </div>
+
+
+
+   <!-- SELECTOR DE FAMILIARES -->
+
+   <div>
+
+    <div class="section-title">Selecciona el perfil a gestionar:</div>
+
+    <div class="family-tabs">
+
+     <button class="fam-pill active" onclick="selectFamily('mateo', this)"> Mateo (Hijo)</button>
+
+     <button class="fam-pill" onclick="selectFamily('rosa', this)"> Rosa (Mamá)</button>
+
+     <button class="fam-pill" onclick="selectFamily('ana', this)"> Ana (Yo)</button>
+
+    </div>
+
+   </div>
+
+
+
+   <!-- TARJETA DE CITA Y CHECKLIST DE REQUISITOS -->
+
+   <div class="card" id="family-detail-card">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+
+     <strong style="color:var(--color-30-primary); font-size:0.98rem;" id="fam-cita-title">Pediatría — Dra. Elena Torres</strong>
+
+     <span style="background:#DBEAFE; color:#1E40AF; font-size:0.75rem; font-weight:700; padding:3px 8px; border-radius:6px;">Confirmada</span>
+
+    </div>
+
+    <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;" id="fam-cita-sub">
+
+     Mañana, 10:00 AM • Sede Camacho
+
+    </p>
+
+
+
+    <!-- ALERTA ÁMBAR: PREVENCIÓN DE ERRORES POR DOCUMENTACIÓN FALTANTE -->
+
+    <div class="alert-amber">
+
+     <div class="alert-amber-title"> Requisitos previos obligatorios (Marca para verificar):</div>
+
+     <label class="checklist-item">
+
+      <input type="checkbox" checked />
+
+      <span id="req-1">Traer DNI físico vigente del menor</span>
+
+     </label>
+
+     <label class="checklist-item">
+
+      <input type="checkbox" />
+
+      <span id="req-2">Presentar orden de laboratorio impresa</span>
+
+     </label>
+
+     <label class="checklist-item">
+
+      <input type="checkbox" />
+
+      <span id="req-3">Llegar 15 minutos antes para admisión</span>
+
+     </label>
+
+    </div>
+
+   </div>
+
+
+
+   <!-- INDICACIONES MÉDICAS ACTUALIZADAS -->
+
+   <div class="card">
+
+    <div class="section-title">Indicaciones médicas oficiales vigentes</div>
+
+    <p style="font-size:0.84rem; line-height:1.45; margin-bottom:10px;" id="fam-meds">
+
+     • <strong>Amoxicilina 250mg/5ml:</strong> Tomar 5 ml cada 8 horas por 7 días.<br>
+
+     • <strong>Control:</strong> Traer cartilla de vacunación.
+
+    </p>
+
+    <button class="btn-secondary-blue" onclick="openShareModal()">
+
+     Compartir Ficha Oficial Completa (PDF / WhatsApp)
+
+    </button>
+
+   </div>
+
+  </section>
+
+
+
+  <!-- ========================================================================
+
+     PANTALLA 3: SEGMENTO 3 - ADULTO MAYOR / BAJA EXPERIENCIA DIGITAL
+
+     ======================================================================== -->
+
+  <section id="seg3" class="screen-view">
+
+   <header class="app-header">
+
+    <h1>🩺 Ricardo Palma Contigo</h1>
+
+    <button class="badge-header" onclick="toggleFontSize()" id="btn-font">A+ Letra Grande</button>
+
+   </header>
+
+
+
+   <div class="ihc-tag">
+
+    IHC: Lenguaje natural (sin jerga) • Botones >= 48px • Control y asistencia humana
+
+   </div>
+
+
+
+   <div class="card">
+
+    <div class="section-title" style="font-size:1.05rem; margin-bottom:10px;">
+
+     Paso 1 de 2: ¿Qué molestia sientes hoy?
+
+    </div>
+
+
+
+    <button class="symptom-btn" onclick="selectSymptom(this, 'Cardiología')">
+
+     <span class="symptom-icon"></span>
+
+     <span>Dolor en el pecho o palpitaciones</span>
+
+    </button>
+
+
+
+    <button class="symptom-btn" onclick="selectSymptom(this, 'Medicina General')">
+
+     <span class="symptom-icon"></span>
+
+     <span>Fiebre, gripe o dolor de garganta</span>
+
+    </button>
+
+
+
+    <button class="symptom-btn" onclick="selectSymptom(this, 'Traumatología')">
+
+     <span class="symptom-icon"></span>
+
+     <span>Dolor de espalda o articulaciones</span>
+
+    </button>
+
+   </div>
+
+
+
+   <!-- SIMULACIÓN IA: TRIAJE CONVERSACIONAL EN LENGUAJE COTIDIANO -->
+
+   <div class="ai-box">
+
+    <span class="ai-badge"> SIMULACIÓN IA: Orientador de Síntomas</span>
+
+    <p id="ai-seg3-output" style="font-size:0.9rem; line-height:1.4; margin-bottom:8px;">
+
+     Selecciona una opción arriba o escribe con tus propias palabras qué sientes para indicarte la especialidad correcta.
+
+    </p>
+
+    <div style="display:flex; gap:6px;">
+
+     <input type="text" id="symptom-input" placeholder="Ej: Me duele mucho el estómago..."
+
+         style="flex:1; padding:10px; border-radius:8px; border:1px solid var(--border-color); font-size:0.9rem;" />
+
+     <button onclick="analyzeSymptomText()"
+
+         style="background:var(--color-30-primary); color:#fff; border:none; padding:0 14px; border-radius:8px; font-weight:700; cursor:pointer;">
+
+      Consultar
+
+     </button>
+
+    </div>
+
+   </div>
+
+
+
+   <!-- ASISTENCIA HUMANA SIEMPRE DISPONIBLE -->
+
+   <button class="btn-human-help" onclick="openHumanHelpModal()">
+
+    LLAMAR A UN ASESOR HUMANO AHORA
+
+   </button>
+
+  </section>
+
+
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR CONSISTENTE -->
+
+  <footer class="bottom-nav">
+
+   <div onclick="switchScreen('seg1', document.querySelectorAll('.seg-tab-btn')[0])" style="cursor:pointer;"> Inicio</div>
+
+   <div onclick="switchScreen('seg2', document.querySelectorAll('.seg-tab-btn')[1])" style="cursor:pointer;"> Mis Citas</div>
+
+   <div onclick="openHumanHelpModal()" style="cursor:pointer;"> Ayuda</div>
+
+  </footer>
+
+
+
+  <!-- ========================================================================
+
+     INTERFAZ EMERGENTE (MODAL INTERACTIVO PARA FEEDBACK, PRIVACIDAD Y COMPARTIR)
+
+     ======================================================================== -->
+
+  <div id="app-modal" class="modal-overlay" role="dialog" aria-modal="true">
+
+   <div class="modal-card">
+
+    <span class="modal-tag" id="modal-tag">INTERFAZ EMERGENTE</span>
+
+    <h3 id="modal-title" style="color:var(--color-30-primary); font-size:1.05rem;">Título</h3>
+
+    <p id="modal-body" style="font-size:0.88rem; line-height:1.45; color:var(--text-main);">Contenido</p>
+
+    <button class="btn-primary-green" onclick="closeModal()">Entendido / Cerrar</button>
+
+   </div>
+
+  </div>
+
+
+
+ </main>
+
+
+
+ <script>
+
+  /* 1. Navegación entre los tres segmentos */
+
+  function switchScreen(screenId, btnElement) {
+
+   document.querySelectorAll('.screen-view').forEach(view => view.classList.remove('active'));
+
+   document.getElementById(screenId).classList.add('active');
+
+
+
+   document.querySelectorAll('.seg-tab-btn').forEach(btn => btn.classList.remove('active'));
+
+   if (btnElement) btnElement.classList.add('active');
+
+  }
+
+
+
+  /* 2. Lógica Segmento 1: Filtros dinámicos y Simulación IA */
+
+  function filterDoctors() {
+
+   const horario = document.getElementById('f-horario').value;
+
+   const seguro = document.getElementById('f-seguro').value;
+
+   const sede = document.getElementById('f-sede').value;
+
+
+
+   document.getElementById('doc1-time').textContent = horario === 'tarde' ? ' Hoy, 18:30' : ' Mañana, 07:30';
+
+   document.getElementById('doc2-time').textContent = horario === 'tarde' ? ' Hoy, 19:15' : ' Mañana, 08:15';
+
+   document.getElementById('doc1-cost').textContent = seguro === 'pacifico' ? 'Copago: S/ 35' : 'Copago: S/ 20';
+
+   document.getElementById('doc2-cost').textContent = seguro === 'pacifico' ? 'Copago: S/ 20' : 'Copago: S/ 10';
+
+   document.getElementById('doc1-dist').textContent = sede === 'sanisidro' ? ' 15 min traslado' : ' Virtual (0 min)';
+
+
+
+   document.getElementById('ai-seg1-text').innerHTML =
+
+    `<strong>Sugerencia actualizada:</strong> Para el bloque de <strong>${horario === 'tarde' ? 'tarde' : 'mañana'}</strong> con seguro <strong>${seguro.toUpperCase()}</strong>, tu mejor opción cuesta <strong>${seguro === 'pacifico' ? 'S/ 20' : 'S/ 10'}</strong>.`;
+
+  }
+
+
+
+  /* Prevención de clics repetidos + Visibilidad del estado del sistema */
+
+  function confirmBooking(btn, doctorInfo) {
+
+   btn.disabled = true;
+
+   btn.textContent = '✓ Solicitud Registrada';
+
+   showModal(
+
+    'CONFIRMACIÓN INMEDIATA (USABILIDAD)',
+
+    'Cita registrada con éxito',
+
+    `Tu solicitud con <strong>${doctorInfo}</strong> ha sido registrada correctamente (Código #RP-2026). El botón se ha bloqueado para evitar reservas duplicadas.`
+
+   );
+
+  }
+
+
+
+  /* 3. Lógica Segmento 2: Cambio de perfil familiar */
+
+  const familyData = {
+
+   mateo: {
+
+    title: 'Pediatría — Dra. Elena Torres',
+
+    sub: ' Mañana, 10:00 AM • Sede Camacho',
+
+    r1: 'Traer DNI físico vigente del menor',
+
+    r2: 'Presentar orden de laboratorio impresa',
+
+    r3: 'Llegar 15 minutos antes para admisión',
+
+    meds: '• <strong>Amoxicilina 250mg/5ml:</strong> Tomar 5 ml cada 8 horas por 7 días.<br>• <strong>Control:</strong> Traer cartilla de vacunación.'
+
+   },
+
+   rosa: {
+
+    title: 'Cardiología — Dr. Luis Paredes',
+
+    sub: ' Jueves, 09:00 AM • Sede San Isidro',
+
+    r1: 'Acudir en ayunas de 8 horas para examen de sangre',
+
+    r2: 'Traer resultados previos de electrocardiograma',
+
+    r3: 'Ingresar por acceso preferencial adulto mayor',
+
+    meds: '• <strong>Losartán 50mg:</strong> 1 tableta cada mañana antes del desayuno.<br>• <strong>Nota:</strong> Evitar consumo de sal.'
+
+   },
+
+   ana: {
+
+    title: 'Oftalmología — Dra. Carla Gómez',
+
+    sub: ' Sábado, 11:30 AM • Sede San Isidro',
+
+    r1: 'Traer lentes actuales para medición',
+
+    r2: 'No conducir si se realiza dilatación de pupila',
+
+    r3: 'Validar cobertura en módulo digital',
+
+    meds: '• <strong>Lágrimas artificiales:</strong> Aplicar 1 gota cada 6 horas durante jornada laboral.'
+
+   }
+
+  };
+
+
+
+  function selectFamily(memberKey, btn) {
+
+   document.querySelectorAll('.fam-pill').forEach(p => p.classList.remove('active'));
+
+   btn.classList.add('active');
+
+   const d = familyData[memberKey];
+
+   document.getElementById('fam-cita-title').textContent = d.title;
+
+   document.getElementById('fam-cita-sub').textContent = d.sub;
+
+   document.getElementById('req-1').textContent = d.r1;
+
+   document.getElementById('req-2').textContent = d.r2;
+
+   document.getElementById('req-3').textContent = d.r3;
+
+   document.getElementById('fam-meds').innerHTML = d.meds;
+
+  }
+
+
+
+  function openShareModal() {
+
+   showModal(
+
+    'INTERFAZ EMERGENTE: COMPARTIR FICHA OFICIAL',
+
+    'Ficha Médica Verificada Lista',
+
+    'Se ha generado un resumen oficial en PDF con <strong>horarios, sede, requisitos previos e indicaciones médicas completas</strong> para enviar de forma segura por WhatsApp o correo.'
+
+   );
+
+  }
+
+
+
+  function openPrivacyModal() {
+
+   showModal(
+
+    'TRANSPARENCIA Y PROTECCIÓN DE DATOS',
+
+    '¿Quién accede a tu información médica?',
+
+    'Tus antecedentes y resultados están cifrados bajo la Ley de Protección de Datos Personales. Solo tú, los perfiles familiares que autorices y tu médico tratante en Clínica Ricardo Palma tienen acceso.'
+
+   );
+
+  }
+
+
+
+  /* 4. Lógica Segmento 3: Accesibilidad y Triaje IA en lenguaje natural */
+
+  function toggleFontSize() {
+
+   document.documentElement.classList.toggle('large-text');
+
+   const isLarge = document.documentElement.classList.contains('large-text');
+
+   document.getElementById('btn-font').textContent = isLarge ? 'A- Tamaño Normal' : 'A+ Letra Grande';
+
+  }
+
+
+
+  function selectSymptom(btn, specialty) {
+
+   document.querySelectorAll('.symptom-btn').forEach(b => b.classList.remove('selected'));
+
+   btn.classList.add('selected');
+
+   document.getElementById('ai-seg3-output').innerHTML =
+
+    ` <strong>Especialidad recomendada: ${specialty}.</strong><br>No necesitas conocer términos médicos. ¿Deseas que te conectemos con un turno disponible hoy?`;
+
+  }
+
+
+
+  function analyzeSymptomText() {
+
+   const txt = document.getElementById('symptom-input').value.trim();
+
+   if (!txt) return;
+
+   let esp = 'Medicina General';
+
+   if (txt.toLowerCase().includes('estómago') || txt.toLowerCase().includes('barriga')) esp = 'Gastroenterología';
+
+   if (txt.toLowerCase().includes('cabeza') || txt.toLowerCase().includes('mareo')) esp = 'Neurología';
+
+   if (txt.toLowerCase().includes('pecho') || txt.toLowerCase().includes('corazón')) esp = 'Cardiología';
+
+
+
+   document.getElementById('ai-seg3-output').innerHTML =
+
+    ` <strong>Orientación IA:</strong> Para <em>"${txt}"</em>, te recomendamos acudir a <strong>${esp}</strong>. También puedes pedir ayuda telefónica si lo prefieres.`;
+
+  }
+
+
+
+  function openHumanHelpModal() {
+
+   showModal(
+
+    'CONTROL DEL USUARIO Y ASISTENCIA HUMANA',
+
+    'Conectando con un asesor de Clínica Ricardo Palma',
+
+    'Si prefieres terminar tu gestión por teléfono o necesitas apoyo paso a paso, un asesor te llamará en menos de <strong>1 minuto</strong> al número registrado o puedes marcar directo al <strong>(01) 224-2224</strong>.'
+
+   );
+
+  }
+
+
+
+  /* Control de Modal */
+
+  function showModal(tag, title, body) {
+
+   document.getElementById('modal-tag').textContent = tag;
+
+   document.getElementById('modal-title').innerHTML = title;
+
+   document.getElementById('modal-body').innerHTML = body;
+
+   document.getElementById('app-modal').classList.add('open');
+
+  }
+
+
+
+  function closeModal() {
+
+   document.getElementById('app-modal').classList.remove('open');
+
+  }
+
+ </script>
+
+</body>
+
+</html>
